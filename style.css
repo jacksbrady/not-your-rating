@@ -1,0 +1,227 @@
+/* Not Your Rating — Letterboxd-inspired dark theme */
+:root {
+  --bg: #14181c;
+  --surface: #2c3440;
+  --surface-2: #1c2228;
+  --text: #9ab;
+  --text-strong: #fff;
+  --muted: #678;
+  --green: #00e054;
+  --orange: #ff8000;
+  --blue: #40bcf4;
+  --unrated: #445566;
+  --guess-colour: #22a17c; /* updated by JS as the slider moves */
+  --radius: 6px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Header ---------- */
+.site-header { padding: 28px 0 8px; max-width: 520px; }
+.site-header h1 {
+  margin: 0;
+  color: var(--text-strong);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 6vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+.logo-title .t-orange { color: var(--orange); }
+.logo-title .t-green  { color: var(--green); }
+.logo-title .t-blue   { color: var(--blue); }
+.tagline { margin: 6px 0 0; font-size: 0.95rem; }
+.puzzle-meta { margin: 8px 0 0; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; min-height: 1em; }
+.sample-badge { margin-left: 8px; color: var(--orange); border: 1px solid var(--orange); border-radius: 3px; padding: 1px 5px; }
+
+main { width: 100%; max-width: 520px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- Loading ---------- */
+.loading { padding: 80px 0; }
+.loading-star { width: 56px; height: 56px; fill: var(--green); animation: pulse 1.1s ease-in-out infinite; }
+.loading p { margin: 12px 0 0; color: var(--text); }
+@keyframes pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.55; }
+  50%      { transform: scale(1.1);  opacity: 1; }
+}
+
+.error { padding: 60px 0; color: var(--orange); }
+
+/* ---------- Game ---------- */
+.game { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.progress { margin: 12px 0 4px; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.film-title { margin: 0 0 14px; color: var(--text-strong); font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 700; }
+.film-year { color: var(--text); font-weight: 400; }
+
+.poster-frame {
+  width: min(62vw, 260px);
+  aspect-ratio: 2 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(221, 238, 255, 0.25), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.poster-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster-fallback {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; color: var(--text-strong); font-weight: 600;
+}
+
+.guess-heading { margin: 22px 0 10px; color: var(--text-strong); font-size: 1.1rem; font-weight: 600; }
+
+/* ---------- Slider ---------- */
+.slider-block { width: min(100%, 360px); }
+#slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--guess-colour) var(--fill, 50%), var(--surface) var(--fill, 50%));
+  outline: none;
+  cursor: pointer;
+  margin: 10px 0 4px;
+}
+#slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--text-strong);
+  border: 4px solid var(--guess-colour);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+#slider::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--text-strong);
+  border: 4px solid var(--guess-colour);
+}
+#slider:focus-visible { box-shadow: 0 0 0 3px rgba(64, 188, 244, 0.5); }
+
+.scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); padding: 0 4px; }
+
+.guess-value {
+  display: block;
+  margin-top: 10px;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--guess-colour);
+  font-variant-numeric: tabular-nums;
+}
+.star { margin-left: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  cursor: pointer;
+  margin: 18px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+}
+.btn-primary { background: var(--green); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.25); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Dialog ---------- */
+.result-dialog {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--surface);
+  border-radius: 10px;
+  padding: 28px 32px 18px;
+  width: min(90vw, 340px);
+  text-align: center;
+}
+.result-dialog::backdrop { background: rgba(10, 12, 14, 0.75); }
+.dialog-off { margin: 0; font-size: 2.4rem; font-weight: 800; color: var(--text-strong); }
+.dialog-off .label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.dialog-detail { margin: 12px 0 0; line-height: 1.6; }
+
+/* ---------- Results ---------- */
+/* results page gets a much wider layout than the guessing screen */
+body.results-mode main { max-width: min(1400px, 96vw); }
+
+.results { width: 100%; }
+.results-summary { margin: 8px auto 28px; }
+.results h2 { color: var(--text-strong); margin: 8px 0 4px; font-size: clamp(1.5rem, 3vw, 2rem); }
+.total-off { margin: 0 0 6px; font-size: clamp(1.2rem, 2.4vw, 1.6rem); }
+.total-off strong { color: var(--text-strong); }
+.countdown { margin: 4px 0 0; }
+.countdown strong { color: var(--text-strong); font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.results-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.infinite-hint { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+/* Desktop / tablet: 5 big posters across */
+.results-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+}
+.result-card { min-width: 0; }
+.result-card .poster-frame { width: 100%; }
+.result-card .poster-fallback { font-size: 1rem; }
+.result-info { padding-top: 10px; }
+.result-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result-year { color: var(--text); font-weight: 400; }
+.result-ratings { display: flex; justify-content: center; gap: 18px; }
+.result-line { margin: 2px 0; font-size: 1.35rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.result-line .label { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.result-line .num { font-weight: 800; }
+.result-off { margin: 6px 0 0; font-size: 0.95rem; color: var(--text); }
+
+/* Phones: one big film per screen, scroll down through them */
+@media (max-width: 640px) {
+  html:has(body.results-mode) { scroll-snap-type: y proximity; }
+  body.results-mode .site-header { scroll-snap-align: start; }
+  .results-grid { grid-template-columns: 1fr; gap: 0; }
+  .result-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: center;
+    border-top: 1px solid var(--surface);
+    padding: 20px 0 24px;
+  }
+  .result-card .poster-frame { width: min(78vw, calc(62svh * 2 / 3)); }
+  .result-title { font-size: 1.3rem; white-space: normal; }
+  .result-line { font-size: 2rem; }
+  .result-ratings { gap: 32px; }
+  .result-off { font-size: 1.1rem; }
+}
+
+/* Secondary buttons */
+.btn-infinite { background: var(--blue); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.25); }
+.btn-infinite:hover { filter: brightness(1.08); }
+.btn-secondary { background: var(--surface); color: var(--text-strong); }
+.btn-secondary:hover { filter: brightness(1.15); }
+.btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Footer ---------- */
+.site-footer { max-width: 520px; padding: 24px 0 20px; font-size: 0.7rem; color: var(--muted); line-height: 1.5; }
+.site-footer a { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-star { animation: none; }
+}

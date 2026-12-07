@@ -1,0 +1,4 @@
+scripts/tmdb_cache.json
+*.jsonl
+__pycache__/
+.idea/
