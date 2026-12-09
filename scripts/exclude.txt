@@ -1,0 +1,3 @@
+# TMDB ids of films to leave out, one per line. Anything after # is a comment.
+# Find a film's id in its TMDB address, e.g. themoviedb.org/movie/774752-...
+774752  # The Guardians of the Galaxy Holiday Special (TV special, not tagged as TV Movie)
